@@ -101,25 +101,31 @@ def obtener_por_guia(numero_guia: str) -> dict | None:
 
 def listar_por_comprador(comprador_id: str) -> list:
  db = get_db()
- result = (
- db.table("ent_seguimientos")
- .select("*")
- .eq("comprador_id", comprador_id)
- .order("created_at", desc=True)
- .execute()
- )
- return result.data or []
+ try:
+  result = (
+   db.table("ent_seguimientos")
+   .select("*")
+   .eq("comprador_id", comprador_id)
+   .execute()
+  )
+  return result.data or []
+ except Exception as exc:
+  print(f"[WARN] listar_por_comprador: {exc}")
+  return []
 
 def listar_por_vendedor(vendedor_id: str) -> list:
  db = get_db()
- result = (
- db.table("ent_seguimientos")
- .select("*")
- .eq("vendedor_id", vendedor_id)
- .order("created_at", desc=True)
- .execute()
- )
- return result.data or []
+ try:
+  result = (
+   db.table("ent_seguimientos")
+   .select("*")
+   .eq("vendedor_id", vendedor_id)
+   .execute()
+  )
+  return result.data or []
+ except Exception as exc:
+  print(f"[WARN] listar_por_vendedor: {exc}")
+  return []
 
 async def actualizar_estado(numero_guia: str, entrada: ActualizarEstadoInput) -> dict:
  db = get_db()
