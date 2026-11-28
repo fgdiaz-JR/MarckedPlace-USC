@@ -1,5 +1,5 @@
 # Contratos API y Documentación Técnica
-**Proyecto:** MarcketPlace USC | **Criterio:** 15 puntos | **Módulos responsables:** Frontend Principal + M5 Seguimiento + M3 Notificaciones + M6 Contabilidad
+**Proyecto:** MarcketPlace USC | **Módulos responsables:** Frontend Principal + M5 Seguimiento + M3 Notificaciones + M6 Contabilidad
 
 ---
 
