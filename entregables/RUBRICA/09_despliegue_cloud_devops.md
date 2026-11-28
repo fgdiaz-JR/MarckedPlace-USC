@@ -1,5 +1,5 @@
 # Despliegue Cloud y DevOps
-**Proyecto:** MarcketPlace USC | **Criterio:** 10 puntos  
+**Proyecto:** MarcketPlace USC 
 **Plataformas:** Render (backends) + Vercel (frontend) + GitHub Pages (espejo)
 
 ---
