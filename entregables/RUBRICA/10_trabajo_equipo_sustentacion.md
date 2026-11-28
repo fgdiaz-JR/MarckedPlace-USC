@@ -1,5 +1,5 @@
 # Trabajo en Equipo, Integración Interequipos y Sustentación
-**Proyecto:** MarcketPlace USC | **Criterios:** Trabajo en Equipo (10 pts) + Sustentación (15 pts)
+**Proyecto:** MarcketPlace USC 
 
 ---
 
