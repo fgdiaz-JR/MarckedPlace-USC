@@ -1,5 +1,5 @@
 # Autenticación Centralizada y Seguridad
-**Proyecto:** MarcketPlace USC | **Criterio:** 10 puntos  
+**Proyecto:** MarcketPlace USC   
 **Mecanismo:** Supabase Auth — JWT RS256 + JWKS
 
 ---
