@@ -353,8 +353,9 @@
  document.querySelector("#openNewProductModalBtn").addEventListener("click", async () => {
  productModal.classList.add("active");
  // Llenar categorías
- const cats = await API.supabaseTable("cat_categorias", "?select=*").catch(() => []);
- document.querySelector("#pCategoria").innerHTML = (cats || []).map(c => `<option value="${c.id}">${c.nombre}</option>`).join("");
+ const prods_cat = await API.supabaseTable("cat_productos", "?select=categoria&order=categoria.asc").catch(() => []);
+  const cats = [...new Set((prods_cat || []).map(p => p.categoria).filter(Boolean))];
+ document.querySelector("#pCategoria").innerHTML = cats.length ? cats.map(c => `<option value="${c}">${c}</option>`).join("") : `<option value="">Sin categorias disponibles</option>`;
  });
 
  document.querySelector("#closeProductModalBtn").addEventListener("click", () => {
@@ -372,7 +373,7 @@
  vendedor_id: user.id,
  sku: document.querySelector("#pSku").value.trim(),
  nombre: document.querySelector("#pNombre").value.trim(),
- categoria_id: document.querySelector("#pCategoria").value || null,
+ categoria: document.querySelector("#pCategoria").value || null,
  precio: Number(document.querySelector("#pPrecio").value),
  stock: parseInt(document.querySelector("#pStock").value),
  imagen_url: document.querySelector("#pImagen").value.trim() || null,
