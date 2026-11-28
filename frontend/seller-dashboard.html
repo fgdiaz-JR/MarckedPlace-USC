@@ -353,7 +353,7 @@
  document.querySelector("#openNewProductModalBtn").addEventListener("click", async () => {
  productModal.classList.add("active");
  // Llenar categorías
- const cats = await API.supabaseTable("inv_categorias", "?activo=eq.true").catch(() => []);
+ const cats = await API.supabaseTable("cat_categorias", "?select=*").catch(() => []);
  document.querySelector("#pCategoria").innerHTML = (cats || []).map(c => `<option value="${c.id}">${c.nombre}</option>`).join("");
  });
 
