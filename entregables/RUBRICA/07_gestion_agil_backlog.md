@@ -1,5 +1,5 @@
 # Gestión Ágil del Producto — Backlog y Sprints
-**Proyecto:** MarcketPlace USC | **Criterio:** 10 puntos  
+**Proyecto:** MarcketPlace USC 
 **Metodología:** Scrum adaptado — 3 Sprints de 2 semanas
 
 ---
