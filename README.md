@@ -46,33 +46,27 @@ MarcketPlaceUSC/
 │       └── modules/
 │           └── catalog.js              # Lógica de renderizado dinámico de productos
 │
-├── backend/
-│   ├── notificaciones/                 # Microservicio Equipo 3 (Python FastAPI)
-│   │   ├── main.py
-│   │   ├── config.py
-│   │   ├── database.py
-│   │   ├── schemas.py
-│   │   ├── services.py
-│   │   ├── requirements.txt
-│   │   ├── Procfile
-│   │   └── render.yaml
-│   │
-│   └── contabilidad/                   # Microservicio Equipo 6 (Python FastAPI)
-│       ├── main.py
-│       ├── config.py
-│       ├── database.py
-│       ├── schemas.py
-│       ├── services.py
-│       ├── requirements.txt
-│       ├── Procfile
-│       └── render.yaml
-│
-└── guias_equipos/                      # Guías individuales (Excluidas del repo de entrega)
-    ├── GUIA_EQUIPO_1.md
-    ├── GUIA_EQUIPO_2.md
-    ├── GUIA_EQUIPO_4.md
-    ├── GUIA_EQUIPO_5.md
-    └── GUIA_EQUIPO_7.md
+└── backend/
+    ├── notificaciones/                 # Microservicio Equipo 3 (Python FastAPI)
+    │   ├── main.py
+    │   ├── config.py
+    │   ├── database.py
+    │   ├── schemas.py
+    │   ├── services.py
+    │   ├── requirements.txt
+    │   ├── Procfile
+    │   └── render.yaml
+    │
+    └── contabilidad/                   # Microservicio Equipo 6 (Python FastAPI)
+        ├── main.py
+        ├── config.py
+        ├── database.py
+        ├── schemas.py
+        ├── services.py
+        ├── requirements.txt
+        ├── Procfile
+        └── render.yaml
+
 ```
 
 ---
