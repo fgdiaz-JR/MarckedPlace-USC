@@ -261,89 +261,95 @@
  // ID del vendedor del primer ítem (o fallback al vendedor del usuario de prueba)
  const vendedorId = items[0].vendedor_id || "fbef8c79-1691-42cd-8a68-b90ff2025f4b";
 
- // 1. Crear Orden en ord_pedidos (Equipo 1)
- const orderPayload = {
- comprador_id: user.id,
- vendedor_id: vendedorId,
- numero_orden: numOrden,
- estado: "CONFIRMADA",
- subtotal: totals.subtotal,
- impuestos: totals.impuestos,
- costo_envio: totals.costoEnvio,
- descuentos: totals.descuentos,
- total: totals.total,
- moneda: "COP",
- direccion_entrega: `${address} (Tel: ${phone})`,
- ciudad_entrega: city,
- notas: notes
- };
+  // 1. Crear Orden via API Equipo 1 (Órdenes)
+  const orderPayload = {
+   comprador_id: user.id,
+   vendedor_id:  vendedorId,
+   numero_orden: numOrden,
+   estado:       "CONFIRMADA",
+   subtotal:     totals.subtotal,
+   impuestos:    totals.impuestos,
+   costo_envio:  totals.costoEnvio,
+   descuentos:   totals.descuentos,
+   total:        totals.total,
+   moneda:       "COP",
+   direccion_entrega: `${address} (Tel: ${phone})`,
+   ciudad_entrega: city,
+   notas: notes,
+   items: items.map(i => ({
+    producto_id: i.id,
+    nombre_producto: i.nombre,
+    cantidad: i.cantidad,
+    precio_unitario: i.precio,
+    subtotal: i.precio * i.cantidad
+   }))
+  };
 
- const orderRes = await API.supabaseInsert("ord_pedidos", orderPayload);
- const createdOrder = Array.isArray(orderRes) ? orderRes[0] : orderRes;
- const orderId = createdOrder?.id || "temp-order-id";
+  let orderId = "temp-" + Date.now();
+  try {
+   const orderRes = await API.request(`${CONFIG.services.orders}/ordenes`, {
+    method: "POST", body: JSON.stringify(orderPayload)
+   });
+   orderId = orderRes?.id || orderRes?.data?.id || orderId;
+  } catch (e) {
+   console.warn("Eq1 Ordenes no disponible, usando ID temporal:", e.message);
+  }
 
- // 2. Insertar ítems del pedido
- for (const item of items) {
- await API.supabaseInsert("ord_items_pedido", {
- pedido_id: orderId,
- producto_id: item.id,
- nombre_producto: item.nombre,
- cantidad: item.cantidad,
- precio_unitario: item.precio,
- subtotal: item.precio * item.cantidad
- }).catch(() => {});
- }
-
- // 3. Registrar transacción de pago en pag_transacciones (Equipo 2)
- await API.supabaseInsert("pag_transacciones", {
- pedido_id: orderId,
- comprador_id: user.id,
- idempotency_key: idempotencyKey,
- metodo: currentMethod,
- monto: totals.total,
- anticipo: currentMethod === "CONTRA_ENTREGA" ? 50000 : 0,
- saldo_pendiente: currentMethod === "CONTRA_ENTREGA" ? codSaldoRestante : 0,
- estado: "APPROVED",
- referencia_bancaria: "REF-" + Math.floor(Math.random() * 9999999),
- mensaje_respuesta: `Transacción aprobada exitosamente vía ${currentMethod}`
- }).catch(() => {});
-
- // 4. Crear retención en cont_escrow (Equipo 6)
- // Regla: 5% sobre subtotal de productos (sin envio ni IVA)
+  // 2. Registrar pago via API Equipo 2 (Pagos)
   const comision5Pct = Math.round(totals.subtotal * 0.05);
- const netoVendedor = totals.total - comision5Pct;
+  await API.request(`${CONFIG.services.payments}/payments/process`, {
+   method: "POST",
+   body: JSON.stringify({
+    order_id:         orderId,
+    comprador_id:     user.id,
+    idempotency_key:  idempotencyKey,
+    metodo:           currentMethod,
+    monto:            totals.total,
+    anticipo:         currentMethod === "CONTRA_ENTREGA" ? 50000 : 0
+   })
+  }).catch(e => console.warn("Eq2 Pagos:", e.message));
 
- await API.supabaseInsert("cont_escrow", {
- pedido_id: orderId,
- vendedor_id: vendedorId,
- comprador_id: user.id,
- monto_bruto: totals.total,
- monto_subtotal: totals.subtotal,
- monto_envio: totals.costoEnvio,
- porcentaje_comision: 5.00,
- comision_plataforma: comision5Pct,
- monto_neto_vendedor: netoVendedor,
- estado_escrow: "RETENIDO"
- }).catch(() => {});
+  // 3. Registrar escrow via API M6 (Contabilidad)
+  await API.request(`${CONFIG.services.accounting}/contabilidad/transaccion`, {
+   method: "POST",
+   body: JSON.stringify({
+    orden_id:            orderId,
+    vendedor_id:         vendedorId,
+    monto_subtotal:      totals.subtotal,
+    monto_envio:         totals.costoEnvio,
+    monto_total:         totals.total,
+    metodo_pago:         currentMethod,
+    tipo:                "VENTA"
+   })
+  }).catch(e => console.warn("M6 Contabilidad:", e.message));
 
- // 5. Crear seguimiento de entrega en ent_seguimientos (Equipo 5)
- const numGuia = "GUIA-USC-" + Math.floor(100000 + Math.random() * 900000);
- await API.supabaseInsert("ent_seguimientos", {
- pedido_id: orderId,
- vendedor_id: vendedorId,
- numero_guia: numGuia,
- transportadora: "Versand Express USC",
- estado_entrega: "PAGO_CONFIRMADO"
- }).catch(() => {});
+  // 4. Crear seguimiento via API M5 (Seguimiento)
+  const numGuia = "GUIA-USC-" + Math.floor(100000 + Math.random() * 900000);
+  await API.request(`${CONFIG.services.tracking}/seguimiento/`, {
+   method: "POST",
+   body: JSON.stringify({
+    orden_id:         orderId,
+    comprador_id:     user.id,
+    vendedor_id:      vendedorId,
+    usuario_id:       user.id,
+    estado:           "PENDIENTE_DESPACHO",
+    transportadora:   "Versand Express USC",
+    numero_guia:      numGuia,
+    direccion_destino: `${address}, ${city}`
+   })
+  }).catch(e => console.warn("M5 Seguimiento:", e.message));
 
- // 6. Crear notificación para el comprador y el vendedor (Equipo 3)
- await API.supabaseInsert("notif_mensajes", {
- usuario_id: user.id,
- tipo: "ORDEN_CREADA",
- titulo: `¡Orden ${numOrden} Confirmada!`,
- mensaje: `Tu pago de ${API.formatCOP(totals.total)} por ${items.length} artículo(s) fue aprobado con éxito.`,
- referencia_id: orderId
- }).catch(() => {});
+  // 5. Notificar al comprador via API M3 (Notificaciones)
+  await API.request(`${CONFIG.services.notifications}/notificaciones/`, {
+   method: "POST",
+   body: JSON.stringify({
+    usuario_id:   user.id,
+    tipo:         "ORDEN_CREADA",
+    titulo:       `Orden ${numOrden} confirmada`,
+    mensaje:      `Tu pago de ${API.formatCOP(totals.total)} por ${items.length} articulo(s) fue aprobado.`,
+    referencia_id: orderId
+   })
+  }).catch(e => console.warn("M3 Notificaciones:", e.message));
 
  // Vaciar carrito
  CartStore.clear();
