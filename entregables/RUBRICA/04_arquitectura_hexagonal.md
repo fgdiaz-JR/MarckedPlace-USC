@@ -1,5 +1,5 @@
 # Arquitectura Hexagonal
-**Proyecto:** MarcketPlace USC | **Criterio:** 10 puntos  
+**Proyecto:** MarcketPlace USC 
 **Módulos propios:** M3 Notificaciones + M5 Seguimiento + M6 Contabilidad + Frontend Principal
 
 ---
