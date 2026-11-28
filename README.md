@@ -12,7 +12,6 @@ Este repositorio contiene la arquitectura completa del **Marketplace de la Unive
    - **Equipo 3: Notificaciones** (Avisos derivados de eventos del marketplace en tiempo real).
    - **Equipo 6: Contabilidad & Escrow** (Libro diario contable, cobro de comisión del 5% de la plataforma y custodia de fondos Escrow con liberación a las 72 horas de entrega o por conformidad directa del cliente).
 3. **Base de Datos Centralizada en Supabase (PostgreSQL):** Esquema maestro unificado con aislamiento por prefijos (`usr_`, `inv_`, `ord_`, `pag_`, `notif_`, `ent_`, `cont_`), sin colisiones entre grupos y con RLS habilitado.
-4. **Guías Técnicas para Equipos Externos (Equipos 1, 2, 4, 5 y 7):** Documentación individual paso a paso con contratos REST, scripts SQL, mapeo de dependencias inter-módulos y especificación de entregables.
 
 ---
 
