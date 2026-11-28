@@ -1,5 +1,5 @@
 # Diseño de Datos y Persistencia
-**Proyecto:** MarcketPlace USC | **Criterio:** 10 puntos  
+**Proyecto:** MarcketPlace USC 
 **Base de datos:** Supabase (PostgreSQL 15) — separada por módulo
 
 ---
