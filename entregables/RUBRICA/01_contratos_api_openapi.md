@@ -197,4 +197,4 @@ Variables de entorno Postman:
 | Eq7 Catálogo | Frontend (index.html) | `GET /api/catalogo` | Frontend renderiza productos | **REAL** |
 | Eq4 Inventario | Eq1 (Órdenes) | `GET /api/inventario/productos/{id}` | Verifica stock antes de crear orden | **MOCK** |
 
-> **Nota de integración:** El contrato entre M6 Contabilidad y Equipo 1 Órdenes fue corregido: el campo enviado cambió de `monto_bruto` a `monto_subtotal` (campo correcto según esquema M6). Ver fix en `Equipo 1/main.py` línea 644.
+> **Nota de integración:** El contrato entre M6 Contabilidad y Equipo 1 Órdenes fue corregido: el campo enviado cambió de `monto_bruto` a `monto_subtotal`.
