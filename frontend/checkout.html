@@ -295,6 +295,23 @@
    console.warn("Eq1 Ordenes no disponible, usando ID temporal:", e.message);
   }
 
+  // Guardar en localStorage como respaldo para orders.html
+  const localOrder = {
+   id: orderId,
+   numero_orden: numOrden,
+   comprador_id: user.id,
+   vendedor_id: vendedorId,
+   estado: "CONFIRMADA",
+   subtotal: totals.subtotal,
+   total: totals.total,
+   costo_envio: totals.costoEnvio,
+   ciudad_entrega: city,
+   creado_en: new Date().toISOString()
+  };
+  const prevOrders = JSON.parse(localStorage.getItem("usc_orders") || "[]");
+  localStorage.setItem("usc_orders", JSON.stringify([localOrder, ...prevOrders].slice(0, 50)));
+
+
   // 2. Registrar pago via API Equipo 2 (Pagos)
   const comision5Pct = Math.round(totals.subtotal * 0.05);
   await API.request(`${CONFIG.services.payments}/payments/process`, {

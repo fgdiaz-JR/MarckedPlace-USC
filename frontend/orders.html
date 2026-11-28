@@ -115,30 +115,40 @@
  const ordersCount = document.querySelector("#ordersCount");
  let allOrders = [];
 
- async function loadOrders() {
- try {
- let filter = "";
- if (role === "COMPRADOR") {
- filter = `?comprador_id=eq.${user.id}&order=creado_en.desc`;
- } else if (role === "VENDEDOR") {
- filter = `?vendedor_id=eq.${user.id}&order=creado_en.desc`;
- } else {
- filter = `?order=creado_en.desc&limit=50`;
- }
+  async function loadOrders() {
+   try {
+    // Intentar cargar desde API Equipo 1 (Órdenes)
+    let endpoint = `${CONFIG.services.orders}/ordenes`;
+    if (role === "COMPRADOR" || role === "comprador") {
+     endpoint = `${CONFIG.services.orders}/ordenes?comprador_id=${user.id}`;
+    } else if (role === "VENDEDOR" || role === "vendedor") {
+     endpoint = `${CONFIG.services.orders}/ordenes?vendedor_id=${user.id}`;
+    }
+    const res = await API.request(endpoint).catch(() => null);
+    // Eq1 puede devolver { data: [...] } o directamente [...]
+    const rawOrders = res?.data || res?.ordenes || res || [];
+    allOrders = Array.isArray(rawOrders) ? rawOrders : [];
 
- const res = await API.supabaseTable("ord_pedidos", filter);
- allOrders = Array.isArray(res) ? res : [];
- renderOrders("");
- } catch (err) {
- ordersTableBody.innerHTML = `
- <tr>
- <td colspan="6" style="text-align:center; padding:30px; color:var(--muted);">
- Aún no hay pedidos registrados o la tabla 'ord_pedidos' está en creación en Supabase.
- </td>
- </tr>
- `;
- ordersCount.textContent = "0 pedidos";
- }
+    // Si Eq1 no devuelve nada, leer del localStorage (pedidos locales)
+    if (allOrders.length === 0) {
+     const localOrders = JSON.parse(localStorage.getItem("usc_orders") || "[]");
+     allOrders = localOrders.filter(o =>
+      role === "admin" || o.comprador_id === user.id || o.vendedor_id === user.id
+     );
+    }
+
+    renderOrders("");
+   } catch (err) {
+    ordersTableBody.innerHTML = `
+    <tr>
+    <td colspan="6" style="text-align:center; padding:30px; color:var(--muted);">
+    No se pudieron cargar los pedidos. Verifica tu conexión o intenta nuevamente.
+    </td>
+    </tr>
+    `;
+    ordersCount.textContent = "0 pedidos";
+   }
+  }
  }
 
  function getBadge(status) {
