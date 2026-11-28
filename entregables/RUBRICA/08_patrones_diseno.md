@@ -1,5 +1,5 @@
 # Patrones de Diseño y Buenas Prácticas
-**Proyecto:** MarcketPlace USC | **Criterio:** 5 puntos
+**Proyecto:** MarcketPlace USC 
 
 ---
 
