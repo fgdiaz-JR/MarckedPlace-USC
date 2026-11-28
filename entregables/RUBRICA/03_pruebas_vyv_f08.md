@@ -1,5 +1,5 @@
 # Pruebas V&V — Verificación y Validación (F08)
-**Proyecto:** MarcketPlace USC | **Criterio:** 15 puntos  
+**Proyecto:** MarcketPlace USC 
 **Módulos:** Frontend Principal + M5 Seguimiento + M3 Notificaciones + M6 Contabilidad  
 **Formato:** F08 — HU trazables, casos positivos y negativos, integración y seguridad
 
@@ -43,10 +43,10 @@
   }
   ```
 - **Resultado esperado:** HTTP 201, body con `id` UUID generado
-- **Resultado obtenido:** HTTP 201 ✅
+- **Resultado obtenido:** HTTP 201 
 - **Evidencia:** Postman / curl OK
 
-### CP-SEG-002 — Consultar seguimiento por ID (Positivo) ✅
+### CP-SEG-002 — Consultar seguimiento por ID (Positivo) 
 - **HU:** HU-04
 - **Precondición:** Seguimiento creado en CP-SEG-001
 - **Entrada:**
@@ -55,9 +55,9 @@
   Authorization: Bearer <token>
   ```
 - **Resultado esperado:** HTTP 200, JSON con campos `estado`, `numero_guia`, timestamps
-- **Resultado obtenido:** HTTP 200 ✅
+- **Resultado obtenido:** HTTP 200 
 
-### CP-SEG-003 — Actualizar estado a EN_CAMINO (Positivo) ✅
+### CP-SEG-003 — Actualizar estado a EN_CAMINO (Positivo) 
 - **HU:** HU-04
 - **Precondición:** Seguimiento en estado `PENDIENTE_DESPACHO`
 - **Entrada:**
@@ -67,9 +67,9 @@
   { "estado": "EN_CAMINO", "observacion": "Paquete en ruta" }
   ```
 - **Resultado esperado:** HTTP 200, `estado: "EN_CAMINO"`
-- **Resultado obtenido:** HTTP 200 ✅
+- **Resultado obtenido:** HTTP 200 
 
-### CP-SEG-004 — Listar seguimientos por comprador (Positivo) ✅
+### CP-SEG-004 — Listar seguimientos por comprador (Positivo) 
 - **HU:** HU-07
 - **BUG CORREGIDO:** Anteriormente retornaba HTTP 500 por `.order("created_at")` incompatible con PostgREST
 - **Fix:** Eliminado `.order()` + añadido try/except — commit `998dc8d`
@@ -79,10 +79,10 @@
   Authorization: Bearer <token>
   ```
 - **Resultado esperado:** HTTP 200, array de seguimientos
-- **Resultado obtenido (antes del fix):** HTTP 500 ❌
-- **Resultado obtenido (después del fix):** HTTP 200 ✅
+- **Resultado obtenido (antes del fix):** HTTP 500 
+- **Resultado obtenido (después del fix):** HTTP 200 
 
-### CP-SEG-005 — Estado inválido (Negativo) ✅
+### CP-SEG-005 — Estado inválido (Negativo) 
 - **HU:** HU-04
 - **Entrada:**
   ```json
@@ -90,33 +90,33 @@
   { "estado": "PERDIDO" }
   ```
 - **Resultado esperado:** HTTP 400, mensaje de error con estados válidos
-- **Resultado obtenido:** HTTP 400, `"Estado inválido..."` ✅
+- **Resultado obtenido:** HTTP 400, `"Estado inválido..."` 
 
-### CP-SEG-006 — Sin autenticación (Negativo) ✅
+### CP-SEG-006 — Sin autenticación (Negativo) 
 - **HU:** HU-04 (seguridad)
 - **Entrada:** `GET /api/seguimiento/{id}` sin header `Authorization`
 - **Resultado esperado:** HTTP 401 Unauthorized
-- **Resultado obtenido:** HTTP 401 ✅
+- **Resultado obtenido:** HTTP 401 
 
-### CP-SEG-007 — ID inexistente (Negativo) ✅
+### CP-SEG-007 — ID inexistente (Negativo) 
 - **HU:** HU-04
 - **Entrada:** `GET /api/seguimiento/00000000-0000-0000-0000-000000000000`
 - **Resultado esperado:** HTTP 404 Not Found
-- **Resultado obtenido:** HTTP 404 ✅
+- **Resultado obtenido:** HTTP 404 
 
-### CP-SEG-008 — Token con rol incorrecto (Negativo — Seguridad) ✅
+### CP-SEG-008 — Token con rol incorrecto (Negativo — Seguridad) 
 - **HU:** HU-04 (seguridad)
 - **Precondición:** Token con `user_metadata.role` (en lugar de `app_metadata.role`)
 - **Entrada:** PATCH con token de rol no válido
 - **Resultado esperado:** HTTP 403 Forbidden
-- **Resultado obtenido:** HTTP 403 ✅
+- **Resultado obtenido:** HTTP 403 
 - **Nota:** Sistema valida siempre desde `app_metadata.role`
 
 ---
 
 ## F08 — Casos de Prueba: M3 Notificaciones
 
-### CP-NOT-001 — Crear notificación (Positivo) ✅
+### CP-NOT-001 — Crear notificación (Positivo) 
 - **HU:** HU-05
 - **Entrada:**
   ```json
@@ -130,29 +130,29 @@
   }
   ```
 - **Resultado esperado:** HTTP 201, `leida: false`
-- **Resultado obtenido:** HTTP 201 ✅
+- **Resultado obtenido:** HTTP 201 
 
-### CP-NOT-002 — Listar notificaciones (Positivo) ✅
+### CP-NOT-002 — Listar notificaciones (Positivo) 
 - **HU:** HU-05
 - **Entrada:** `GET /api/notificaciones/{usuario_id}` con JWT
 - **Resultado esperado:** HTTP 200, array de notificaciones
-- **Resultado obtenido:** HTTP 200 ✅
+- **Resultado obtenido:** HTTP 200 
 
-### CP-NOT-003 — Marcar como leída (Positivo) ✅
+### CP-NOT-003 — Marcar como leída (Positivo) 
 - **HU:** HU-05
 - **Entrada:** `PATCH /api/notificaciones/{id}/leer`
 - **Resultado esperado:** HTTP 200, `leida: true`
-- **Resultado obtenido:** HTTP 200 ✅
+- **Resultado obtenido:** HTTP 200 
 
-### CP-NOT-004 — Sin autenticación (Negativo) ✅
+### CP-NOT-004 — Sin autenticación (Negativo) 
 - **Resultado esperado:** HTTP 401
-- **Resultado obtenido:** HTTP 401 ✅
+- **Resultado obtenido:** HTTP 401 
 
 ---
 
 ## F08 — Casos de Prueba: M6 Contabilidad
 
-### CP-CON-001 — Registrar transacción (Positivo) ✅
+### CP-CON-001 — Registrar transacción (Positivo) 
 - **HU:** HU-08
 - **BUG CORREGIDO:** Campo `monto_bruto` → `monto_subtotal` en llamada desde Eq1
 - **Entrada:**
@@ -168,56 +168,56 @@
   }
   ```
 - **Resultado esperado:** HTTP 201, `comision: 7500` (5% de 150000)
-- **Resultado obtenido:** HTTP 201 ✅
+- **Resultado obtenido:** HTTP 201 
 
-### CP-CON-002 — Comisión 5% sobre subtotal (Positivo) ✅
+### CP-CON-002 — Comisión 5% sobre subtotal (Positivo) 
 - **HU:** HU-08
 - **Verificación:** subtotal=$150.000 → comisión=$7.500 (NO sobre total $165.000)
-- **Resultado:** Correcto ✅ (fix aplicado en checkout.html y M6/services.py)
+- **Resultado:** Correcto 
 
-### CP-CON-003 — Envío gratis sobre $200.000 (Positivo) ✅
+### CP-CON-003 — Envío gratis sobre $200.000 (Positivo) 
 - **HU:** HU-03
 - **Entrada:** subtotal = $250.000
 - **Resultado esperado:** monto_envio = $0
-- **Resultado obtenido:** $0 ✅
+- **Resultado obtenido:** $0 
 
-### CP-CON-004 — Rol no autorizado (Negativo) ✅
+### CP-CON-004 — Rol no autorizado (Negativo) 
 - **Entrada:** Token de comprador intentando acceder a endpoint de admin
 - **Resultado esperado:** HTTP 403
-- **Resultado obtenido:** HTTP 403 ✅
+- **Resultado obtenido:** HTTP 403 
 
 ---
 
 ## F08 — Casos de Prueba: Frontend Principal
 
-### CP-FE-001 — Flujo login (Positivo) ✅
+### CP-FE-001 — Flujo login (Positivo) 
 - **HU:** HU-01
 - **URL:** `https://marcketplace-usc.vercel.app/login.html`
 - **Entrada:** email y password válidos de Supabase
 - **Resultado esperado:** Redirección a index.html con token en localStorage
-- **Resultado obtenido:** Funcional ✅
+- **Resultado obtenido:** Funcional 
 
-### CP-FE-002 — Ver catálogo (Positivo) ✅
+### CP-FE-002 — Ver catálogo (Positivo) 
 - **HU:** HU-01
 - **URL:** `https://marcketplace-usc.vercel.app/index.html`
 - **Resultado esperado:** Productos cargados desde Eq7 `/api/catalogo`
-- **Resultado obtenido:** Array retornado ✅
+- **Resultado obtenido:** Array retornado 
 
-### CP-FE-003 — Checkout con comisión correcta (Positivo) ✅
+### CP-FE-003 — Checkout con comisión correcta (Positivo) 
 - **HU:** HU-03
 - **URL:** `checkout.html`
 - **Verificación:** Comisión = subtotal × 0.05 (no total × 0.05)
-- **Resultado:** Correcto ✅
+- **Resultado:** Correcto 
 
-### CP-FE-004 — Rastreo de pedido (Positivo) ✅
+### CP-FE-004 — Rastreo de pedido (Positivo) 
 - **HU:** HU-04
 - **URL:** `seguimiento.html`
-- **Resultado:** Consulta `/api/seguimiento/{id}/estado` y muestra estado actual ✅
+- **Resultado:** Consulta `/api/seguimiento/{id}/estado` y muestra estado actual 
 
-### CP-FE-005 — Acceso sin login (Negativo) ✅
+### CP-FE-005 — Acceso sin login (Negativo) 
 - **Entrada:** Acceso directo a `checkout.html` sin token
 - **Resultado esperado:** Redirección a login.html
-- **Resultado obtenido:** Redirigido ✅
+- **Resultado obtenido:** Redirigido 
 
 ---
 
