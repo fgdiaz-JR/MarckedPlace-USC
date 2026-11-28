@@ -368,17 +368,19 @@
  saveBtn.disabled = true;
  saveBtn.textContent = "Guardando en Supabase...";
 
- try {
- await API.supabaseInsert("inv_productos", {
- vendedor_id: user.id,
- sku: document.querySelector("#pSku").value.trim(),
- nombre: document.querySelector("#pNombre").value.trim(),
- categoria: document.querySelector("#pCategoria").value || null,
- precio: Number(document.querySelector("#pPrecio").value),
- stock: parseInt(document.querySelector("#pStock").value),
- imagen_url: document.querySelector("#pImagen").value.trim() || null,
- descripcion: document.querySelector("#pDesc").value.trim()
- });
+  try {
+  await API.supabaseInsert("cat_productos", {
+  vendedor_id: user.id,
+  nombre_vendedor: (user.user_metadata?.nombre || user.email),
+  sku: document.querySelector("#pSku").value.trim(),
+  nombre: document.querySelector("#pNombre").value.trim(),
+  categoria: document.querySelector("#pCategoria").value || null,
+  precio: Number(document.querySelector("#pPrecio").value),
+  stock: parseInt(document.querySelector("#pStock").value),
+  imagen_url: document.querySelector("#pImagen").value.trim() || null,
+  descripcion: document.querySelector("#pDesc").value.trim(),
+  activo: true
+  });
 
  UI.toast("¡Producto publicado exitosamente en el catálogo!", "success");
  productModal.classList.remove("active");
