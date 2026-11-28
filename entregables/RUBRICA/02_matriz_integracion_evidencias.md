@@ -1,5 +1,5 @@
 # Matriz de Integración y Evidencias
-**Proyecto:** MarcketPlace USC | **Criterio:** Integración entre Microservicios — 20 puntos  
+**Proyecto:** MarcketPlace USC 
 **Instrucción rubrica:** Registrar cada interacción requerida: proveedor, consumidor, contrato, respuesta y estado REAL / MOCK / PENDIENTE.
 
 ---
@@ -48,43 +48,43 @@ Usuario (Frontend)
 
 ## Evidencias por Servicio
 
-### M5 Seguimiento (REAL ✅)
+### M5 Seguimiento 
 - **Health check:** `https://marketplace-usc-seguimiento.onrender.com/health` → `{"status":"ok"}`
 - **Bug corregido:** `GET /api/seguimiento/comprador/{id}` retornaba HTTP 500 por `.order("created_at")` incompatible con Supabase PostgREST — fix commit `998dc8d`
 - **Endpoint estado:** `PATCH /api/seguimiento/{id}/estado` acepta `{"estado":"EN_CAMINO"}`
 - **Estados válidos:** `PENDIENTE_DESPACHO`, `EN_CAMINO`, `ENTREGADO`, `DEVUELTO`
 
-### M3 Notificaciones (REAL ✅)
+### M3 Notificaciones 
 - **Health check:** `https://marketplace-usc-notificaciones.onrender.com/health` → `{"status":"ok"}`
 - **Integración activa:** M5 llama M3 internamente al cambiar estado a `ENTREGADO`
 - **Frontend:** navbar consulta notificaciones no leídas y muestra badge
 
-### M6 Contabilidad (REAL ✅)
+### M6 Contabilidad 
 - **Health check:** `https://marketplace-usc-contabilidad.onrender.com/health` → `{"status":"ok","commission_rate":"5.0%"}`
 - **Comisión correcta:** 5% sobre subtotal (no sobre total con envío ni IVA)
 - **Fix aplicado:** Eq1 ahora envía `monto_subtotal` (no `monto_bruto`) — verificado en workspace Eq1
 
-### Frontend Principal (REAL ✅)
+### Frontend Principal 
 - **Vercel:** `https://marcketplace-usc.vercel.app`
 - **GitHub Pages:** `https://fgdiaz-jr.github.io/MarckedPlace-USC/login.html`
 - **config.js:** URLs de los 7 servicios configuradas en producción
 - **Flujos implementados:** login, catálogo, checkout, seguimiento, notificaciones
 
-### Equipo 1 — Órdenes (REAL ✅)
+### Equipo 1 — Órdenes 
 - **Health:** `https://ordenes-thaliana.onrender.com/api/health` → 200
 - **Autenticación:** JWT obligatorio (422 sin token = comportamiento correcto)
 - **Fix:** campo `monto_subtotal` correcto para M6
 
-### Equipo 2 — Pagos (REAL ✅)
+### Equipo 2 — Pagos 
 - **Health:** `https://marketplace-usc-pagos-staging.onrender.com/health` → 200
 - **Fixes aplicados:** URL seguimiento corregida, JWKS URL corregida en render.yaml, .env completo creado
 
-### Equipo 4 — Inventario (PARCIAL — MOCK en confirmar)
+### Equipo 4 — Inventario 
 - **Health:** `https://marketplace-equipo4.onrender.com/health` → 200
 - **GET productos:** retorna 1 producto disponible
 - **POST confirmar:** 503 `"Confirmación deshabilitada: no hay verificador de pago configurado"` — env var faltante en Render
 
-### Equipo 7 — Catálogo (REAL ✅)
+### Equipo 7 — Catálogo 
 - **Health:** `https://marketplace-usc-catalogo.onrender.com/health` → 200
 - **GET catálogo:** `/api/catalogo` retorna array (pendiente carga de datos en producción)
 
