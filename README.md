@@ -9,6 +9,7 @@
 Este repositorio contiene la arquitectura completa del **Marketplace de la Universidad Santiago de Cali (USC)**:
 1. **Frontend Completo (HTML/CSS/JS Nativo):** Diseñado e implementado con el sistema de diseño oficial **Versand (`Estilos_Marketplace_USC`)**, soporte nativo de modo oscuro, responsive design, autenticación JWT contra Supabase Auth y enrutamiento dinámico basado en roles (`ADMIN`, `VENDEDOR / REPARTIDOR`, `COMPRADOR`).
 2. **Backends Propios en Python con FastAPI:**
+   - **Equipo 5: Seguimiento** (Trazabilidad de envíos y conexión con contabilidad y notificaciones).
    - **Equipo 3: Notificaciones** (Avisos derivados de eventos del marketplace en tiempo real).
    - **Equipo 6: Contabilidad & Escrow** (Libro diario contable, cobro de comisión del 5% de la plataforma y custodia de fondos Escrow con liberación a las 72 horas de entrega o por conformidad directa del cliente).
 3. **Base de Datos Centralizada en Supabase (PostgreSQL):** Esquema maestro unificado con aislamiento por prefijos (`usr_`, `inv_`, `ord_`, `pag_`, `notif_`, `ent_`, `cont_`), sin colisiones entre grupos y con RLS habilitado.
@@ -17,10 +18,13 @@ Este repositorio contiene la arquitectura completa del **Marketplace de la Unive
 
 ## 2. Estructura de Directorios
 ```
-MarcketPlaceUSC/
+MarckedPlace-USC/
 ├── .gitignore
 ├── README.md                           # Documentación técnica general
 ├── supabase_schema.sql                 # Script SQL maestro para el SQL Editor de Supabase
+├── documentacion/                      # Contratos, arquitectura, pruebas y rúbricas
+│   ├── README.md                       # Índice de documentación
+│   └── 01_...md a 10_...md             # Diez documentos del proyecto
 │
 ├── frontend/                           # Aplicación Web Frontend (HTML/CSS/JS Nativo)
 │   ├── index.html                      # Redirección dinámica por sesión
@@ -46,6 +50,10 @@ MarcketPlaceUSC/
 │           └── catalog.js              # Lógica de renderizado dinámico de productos
 │
 └── backend/
+    ├── seguimiento/                    # Microservicio de seguimiento (Equipo 5)
+    │   ├── main.py, config.py, services.py, schemas.py
+    │   ├── requirements.txt y render.yaml
+    │
     ├── notificaciones/                 # Microservicio Equipo 3 (Python FastAPI)
     │   ├── main.py
     │   ├── config.py
@@ -110,6 +118,14 @@ uvicorn main:app --port 8006 --reload
 ```
 Documentación interactiva Swagger: `http://localhost:8006/docs`
 
+### C. Seguimiento (Puerto 8005)
+```bash
+cd backend/seguimiento
+pip install -r requirements.txt
+uvicorn main:app --port 8005 --reload
+```
+Documentación interactiva Swagger: `http://localhost:8005/docs`
+
 ---
 
 ## 6. Ejecución del Frontend
@@ -127,6 +143,7 @@ Luego abre tu navegador en `http://localhost:3000/login.html`.
 
 ## 7. Despliegue en la Nube
 - **Frontend:** Listo para desplegar en **GitHub Pages**, **Vercel** o **Render Static Site** apuntando al directorio `frontend/`.
+- **Backend Seguimiento:** Listo para desplegar en **Render (Web Service)** vinculando la carpeta `backend/seguimiento/` mediante su archivo `render.yaml`.
 - **Backend Notificaciones:** Listo para desplegar en **Render (Web Service)** vinculando la carpeta `backend/notificaciones/` mediante su archivo `render.yaml`.
 - **Backend Contabilidad:** Listo para desplegar en **Render (Web Service)** vinculando la carpeta `backend/contabilidad/` mediante su archivo `render.yaml`.
 
